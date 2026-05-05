@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6c5ce7" />
+  <title>専用・最強計算アプリ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- 名前入力 -->
+    <section id="screen-name" class="screen active" aria-hidden="false">
+      <div class="card name-card">
+        <h1 class="app-title"><span id="title-name-placeholder">〇〇</span>専用・最強計算アプリ</h1>
+        <p class="sub">名前を入れてね（パパと一緒に起動）</p>
+        <label class="name-label">
+          <span>なまえ</span>
+          <input type="text" id="input-name" maxlength="8" placeholder="みお" autocomplete="given-name" />
+        </label>
+        <button type="button" id="btn-start" class="btn primary">はじめる！</button>
+      </div>
+    </section>
+
+    <!-- メイン -->
+    <section id="screen-main" class="screen" aria-hidden="true">
+      <header class="top-bar">
+        <h1 class="main-title"><span id="display-name">〇〇</span>専用・最強計算アプリ</h1>
+        <div class="top-stats">
+          <div class="timer-pill" title="5月チャレンジ・10分タイマー">
+            <span class="timer-icon">⏱</span>
+            <span id="timer-text">10:00</span>
+          </div>
+          <div class="xp-pill">
+            <span>⭐</span>
+            <span id="xp-text">0</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="hint-area">
+        <button type="button" id="dad-hint-btn" class="dad-btn" aria-label="パパからヒント">
+          <span class="dad-face" aria-hidden="true">👨‍🦱</span>
+        </button>
+        <div id="dad-bubble" class="dad-bubble hidden" role="status"></div>
+      </div>
+
+      <main class="play-area">
+        <div class="problem-sticky" aria-live="polite">
+          <p class="problem-sticky-label">もんだい（ここからきているよ）</p>
+          <div class="problem-big problem-big-sticky">
+            <span id="minuend-full">32</span>
+            <span class="minus-sign">−</span>
+            <span id="subtrahend-full">7</span>
+          </div>
+        </div>
+
+        <div id="stage-intro" class="stage-panel">
+          <p class="stage-label">ステップ1　もんだいをみる</p>
+          <p class="stage-desc">うえには<strong>さいしゅうのしかたまでずっと</strong>おんなじもんだいがでているよ。</p>
+          <button type="button" id="btn-decompose" class="btn secondary pulse-soft">いちのくらいからはじめる</button>
+        </div>
+
+        <div id="stage-ones-intro" class="stage-panel hidden">
+          <p class="stage-label">ステップ2　いちのくらいだけひく</p>
+          <p class="stage-desc">
+            <strong id="oi-full-op">35 − 7</strong>　ちょっとむずかしく見えるね。<br />
+            でも<strong>さいしょはいちのくらいだけ</strong>やればだいじょうぶ。
+          </p>
+          <div class="ones-focus-card">
+            <p class="oi-caption-short">ちょびっとだけ<strong>みぎそろえ</strong>したつもりでね</p>
+            <div class="oi-vertical-wrap">
+              <div class="oi-vertical-row">
+                <span id="oi-min-tens" class="oi-digit tens-muted">3</span><span id="oi-min-ones" class="oi-digit ones-hot">5</span>
+              </div>
+              <div class="oi-vertical-row sub-row">
+                <span class="oi-row-prefix">−</span>
+                <span id="oi-sub-spacer" class="oi-digit tens-muted oi-invisible-digit" aria-hidden="true">3</span><span id="oi-sub-ones" class="oi-digit ones-hot sub-hot">7</span>
+              </div>
+            </div>
+            <p class="oi-mini-after">↑ うえといちしたの<strong>いち</strong>だけひくよ</p>
+            <div class="oi-minus-rule"><span class="oi-rule-line"></span></div>
+            <p class="oi-zoom-label">▼　いちのくらいだけとりだすと…</p>
+            <div class="oi-zoom-equation" aria-live="polite">
+              <span id="oi-big-left" class="oi-zoom-num">5</span>
+              <span class="oi-zoom-sign">−</span>
+              <span id="oi-big-right" class="oi-zoom-num">7</span>
+            </div>
+            <p class="oi-helper">
+              <strong id="oi-helper-digit">5</strong> は <strong id="oi-from-min">35</strong> の<strong>いちのくらい</strong>。<strong id="oi-tens-note">30</strong> のぶんはまたあとでつかうよ。
+            </p>
+          </div>
+          <button type="button" id="btn-ones-go" class="btn secondary pulse-soft"><span id="btn-ones-go-label">5 − 7 をやってみる！</span></button>
+        </div>
+
+        <div id="stage-split" class="stage-panel hidden">
+          <p class="stage-label">ステップ3　マイナスせいせい</p>
+          <div class="split-row">
+            <div class="split-cell tens-cell" id="cell-tens">
+              <span class="digit-big" id="val-tens">30</span>
+              <span class="hint-under">じゅうのくらい</span>
+            </div>
+            <div class="split-cell ones-cell">
+              <span class="digit-big" id="val-ones">2</span>
+              <span class="hint-under">いちのくらい</span>
+            </div>
+          </div>
+          <div class="micro-problem">
+            <span id="ones-minus-label">2 − 7</span>
+            <span class="eq">＝</span>
+            <span id="ones-result-text">?</span>
+          </div>
+          <div id="minus-ball-host" class="minus-ball-host"></div>
+          <p id="tap-tens-hint" class="tap-hint hidden">じゅうのくらい（<strong id="tap-hint-num">30</strong>）をタップ！</p>
+        </div>
+
+        <div id="stage-result" class="stage-panel hidden">
+          <div id="final-answer-box" class="final-box"></div>
+        </div>
+      </main>
+
+      <aside class="side-panel">
+        <h2 class="panel-title">5月スタンプちょう</h2>
+        <p class="panel-note">まちがえずにせいかいするとけいけんち<strong>2ばい</strong>！</p>
+        <div id="stamp-row" class="stamp-row"></div>
+        <p class="stamp-caption"><span id="stamp-count">0</span> / 5 このはんかんいができたね</p>
+        <button type="button" id="btn-next" class="btn primary hidden">つぎのもんだい</button>
+      </aside>
+    </section>
+
+    <!-- オーバーレイ -->
+    <div id="overlay-success" class="overlay hidden" aria-hidden="true">
+      <div class="burst" id="burst-particles"></div>
+      <div class="success-card">
+        <h2 class="success-title">必殺技成功！</h2>
+        <p id="dad-praise" class="dad-praise"></p>
+        <p id="xp-gain" class="xp-gain"></p>
+        <button type="button" id="btn-success-ok" class="btn primary">つぎへ</button>
+      </div>
+    </div>
+
+    <div id="overlay-session" class="overlay hidden subtle" aria-hidden="true">
+      <div class="session-card">
+        <h2>10分チャレンジおわり！</h2>
+        <p>きょうもすごいよ。またあそぼうね。</p>
+        <button type="button" id="btn-session-ok" class="btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
